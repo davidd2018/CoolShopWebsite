@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoolShop | Admin Dashboard</title>
+
+  <!-- Tailwind CSS CDN: phù hợp cho giai đoạn dựng giao diện/prototype -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1',
+              600: '#4f46e5', 700: '#4338ca', 900: '#312e81'
+            }
+          },
+          boxShadow: {
+            soft: '0 8px 30px rgba(15, 23, 42, 0.06)'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
+  <div class="min-h-screen lg:flex">
+
+    <!-- Sidebar -->
+    <aside class="w-full shrink-0 bg-slate-950 text-slate-300 lg:fixed lg:inset-y-0 lg:flex lg:w-64 lg:flex-col">
+      <div class="flex h-16 items-center gap-3 border-b border-white/10 px-6">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500 text-lg font-bold text-white">C</div>
+        <div>
+          <p class="text-base font-semibold tracking-wide text-white">CoolShop</p>
+          <p class="text-xs text-slate-500">ADMINISTRATION</p>
+        </div>
+      </div>
+
+      <nav class="flex gap-1 overflow-x-auto p-4 lg:block lg:flex-1 lg:space-y-1">
+        <a href="#overview" class="nav-item nav-item-active">
+          <span class="nav-icon">▦</span><span>Tổng quan</span>
+        </a>
+        <a href="#inventory" class="nav-item">
+          <span class="nav-icon">▤</span><span>Quản lý kho hàng</span>
+        </a>
+        <a href="#users" class="nav-item">
+          <span class="nav-icon">♙</span><span>Quản lý tài khoản</span>
+        </a>
+      </nav>
+
+      <div class="hidden border-t border-white/10 p-4 lg:block">
+        <div class="rounded-xl bg-white/5 p-3">
+          <p class="text-xs font-medium text-slate-400">Đang đăng nhập</p>
+          <p class="mt-1 text-sm font-semibold text-white">Administrator</p>
+          <p class="text-xs text-slate-500">admin@coolshop.vn</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="min-w-0 flex-1 lg:ml-64">
+      <!-- Topbar -->
+      <header class="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-slate-200 bg-white/90 px-5 backdrop-blur sm:px-8">
+        <div>
+          <p class="text-sm text-slate-500">CoolShop / Admin</p>
+          <h1 class="text-lg font-semibold text-slate-900">Bảng điều khiển</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="hidden text-sm text-slate-500 sm:inline">Xin chào, Admin</span>
+          <div class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-brand-700">AD</div>
+        </div>
+      </header>
+
+      <div class="mx-auto max-w-7xl space-y-8 p-5 sm:p-8">
+        <!-- Overview -->
+        <section id="overview" class="scroll-mt-24">
+          <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-bold tracking-tight text-slate-900">Tổng quan hệ thống</h2>
+              <p class="mt-1 text-sm text-slate-500">Theo dõi nhanh tình trạng kho hàng và tài khoản.</p>
+            </div>
+            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">● Hệ thống hoạt động</span>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <article class="stat-card">
+              <div class="flex items-center justify-between">
+                <span class="stat-label">Tổng sản phẩm</span>
+                <span class="stat-icon bg-indigo-50 text-indigo-600">▤</span>
+              </div>
+              <p class="stat-value">1.248</p>
+              <p class="stat-note">Sản phẩm trong kho</p>
+            </article>
+            <article class="stat-card">
+              <div class="flex items-center justify-between">
+                <span class="stat-label">Sắp hết hàng</span>
+                <span class="stat-icon bg-amber-50 text-amber-600">!</span>
+              </div>
+              <p class="stat-value">18</p>
+              <p class="stat-note">Cần kiểm tra tồn kho</p>
+            </article>
+            <article class="stat-card">
+              <div class="flex items-center justify-between">
+                <span class="stat-label">Tài khoản</span>
+                <span class="stat-icon bg-sky-50 text-sky-600">♙</span>
+              </div>
+              <p class="stat-value">856</p>
+              <p class="stat-note">Tổng người dùng</p>
+            </article>
+            <article class="stat-card">
+              <div class="flex items-center justify-between">
+                <span class="stat-label">Tài khoản mới</span>
+                <span class="stat-icon bg-emerald-50 text-emerald-600">＋</span>
+              </div>
+              <p class="stat-value">32</p>
+              <p class="stat-note">Trong tháng này</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Inventory management -->
+        <section id="inventory" class="scroll-mt-24">
+          <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p class="section-eyebrow">QUẢN LÝ SẢN PHẨM</p>
+              <h2 class="section-title">Kho hàng</h2>
+              <p class="section-description">Quản lý thông tin và số lượng sản phẩm trong kho.</p>
+            </div>
+            <button type="button" class="btn-primary">
+              <span class="text-lg leading-none">＋</span> Thêm sản phẩm
+            </button>
+          </div>
+
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft">
+            <div class="flex flex-col gap-3 border-b border-slate-100 p-4 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h3 class="font-semibold text-slate-900">Danh sách sản phẩm</h3>
+                <p class="text-xs text-slate-500">Hiển thị một số sản phẩm mẫu</p>
+              </div>
+              <div class="flex flex-col gap-2 sm:flex-row">
+                <input type="search" placeholder="Tìm tên sản phẩm..." class="form-control sm:w-64">
+                <select class="form-control sm:w-40" aria-label="Lọc trạng thái">
+                  <option>Tất cả trạng thái</option>
+                  <option>Còn hàng</option>
+                  <option>Sắp hết</option>
+                  <option>Hết hàng</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Sản phẩm</th>
+                    <th>Mã sản phẩm</th>
+                    <th>Danh mục</th>
+                    <th>Giá bán</th>
+                    <th>Tồn kho</th>
+                    <th>Trạng thái</th>
+                    <th class="text-right">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><div class="flex items-center gap-3"><div class="product-thumb">📱</div><span class="font-medium text-slate-800">iPhone 15</span></div></td>
+                    <td class="text-slate-500">SP-001</td><td>Điện thoại</td><td>20.990.000₫</td><td>42</td>
+                    <td><span class="badge badge-green">Còn hàng</span></td>
+                    <td><div class="flex justify-end gap-2"><button class="btn-action btn-view" type="button">Xem</button><button class="btn-action btn-edit" type="button">Sửa</button><button class="btn-action btn-delete" type="button">Xóa</button></div></td>
+                  </tr>
+                  <tr>
+                    <td><div class="flex items-center gap-3"><div class="product-thumb">💻</div><span class="font-medium text-slate-800">MacBook Air M2</span></div></td>
+                    <td class="text-slate-500">SP-002</td><td>Laptop</td><td>24.490.000₫</td><td>8</td>
+                    <td><span class="badge badge-amber">Sắp hết</span></td>
+                    <td><div class="flex justify-end gap-2"><button class="btn-action btn-view" type="button">Xem</button><button class="btn-action btn-edit" type="button">Sửa</button><button class="btn-action btn-delete" type="button">Xóa</button></div></td>
+                  </tr>
+                  <tr>
+                    <td><div class="flex items-center gap-3"><div class="product-thumb">🎧</div><span class="font-medium text-slate-800">AirPods Pro 2</span></div></td>
+                    <td class="text-slate-500">SP-003</td><td>Phụ kiện</td><td>5.490.000₫</td><td>0</td>
+                    <td><span class="badge badge-red">Hết hàng</span></td>
+                    <td><div class="flex justify-end gap-2"><button class="btn-action btn-view" type="button">Xem</button><button class="btn-action btn-edit" type="button">Sửa</button><button class="btn-action btn-delete" type="button">Xóa</button></div></td>
+                  </tr>
+                  <tr>
+                    <td><div class="flex items-center gap-3"><div class="product-thumb">⌚</div><span class="font-medium text-slate-800">Apple Watch SE</span></div></td>
+                    <td class="text-slate-500">SP-004</td><td>Đồng hồ</td><td>6.290.000₫</td><td>27</td>
+                    <td><span class="badge badge-green">Còn hàng</span></td>
+                    <td><div class="flex justify-end gap-2"><button class="btn-action btn-view" type="button">Xem</button><button class="btn-action btn-edit" type="button">Sửa</button><button class="btn-action btn-delete" type="button">Xóa</button></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-4 py-3 text-xs text-slate-500">
+              <span>Hiển thị 4 trên 1.248 sản phẩm</span>
+              <div class="flex gap-1"><button class="pagination-btn" type="button">Trước</button><button class="pagination-btn pagination-active" type="button">1</button><button class="pagination-btn" type="button">2</button><button class="pagination-btn" type="button">3</button><button class="pagination-btn" type="button">Sau</button></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- User management -->
+        <section id="users" class="scroll-mt-24">
+          <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p class="section-eyebrow">QUẢN LÝ NGƯỜI DÙNG</p>
+              <h2 class="section-title">Tài khoản người dùng</h2>
+              <p class="section-description">Admin có thể tạo và xóa tài khoản. Không cung cấp chức năng sửa thông tin tài khoản.</p>
+            </div>
+            <button type="button" class="btn-primary"><span class="text-lg leading-none">＋</span> Tạo tài khoản</button>
+          </div>
+
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft">
+            <div class="flex flex-col gap-3 border-b border-slate-100 p-4 md:flex-row md:items-center md:justify-between">
+              <div><h3 class="font-semibold text-slate-900">Danh sách tài khoản</h3><p class="text-xs text-slate-500">Thông tin tài khoản hiện có</p></div>
+              <div class="flex flex-col gap-2 sm:flex-row">
+                <input type="search" placeholder="Tìm tên hoặc email..." class="form-control sm:w-64">
+                <select class="form-control sm:w-40" aria-label="Lọc vai trò"><option>Tất cả vai trò</option><option>Admin</option><option>Khách hàng</option></select>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="data-table">
+                <thead><tr><th>Người dùng</th><th>Email</th><th>Vai trò</th><th>Ngày tạo</th><th>Trạng thái</th><th class="text-right">Thao tác</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><div class="flex items-center gap-3"><div class="user-avatar bg-violet-100 text-violet-700">NA</div><span class="font-medium text-slate-800">Nguyễn An</span></div></td>
+                    <td>nguyenan@email.com</td><td><span class="badge badge-purple">Admin</span></td><td>12/08/2026</td><td><span class="badge badge-green">Hoạt động</span></td>
+                    <td class="text-right"><button type="button" class="btn-action btn-view">Xem</button><button type="button" class="btn-action btn-delete ml-2">Xóa</button></td>
+                  </tr>
+                  <tr>
+                    <td><div class="flex items-center gap-3"><div class="user-avatar bg-sky-100 text-sky-700">TM</div><span class="font-medium text-slate-800">Trần Minh</span></div></td>
+                    <td>tranminh@email.com</td><td><span class="badge badge-blue">Khách hàng</span></td><td>20/09/2026</td><td><span class="badge badge-green">Hoạt động</span></td>
+                    <td class="text-right"><button type="button" class="btn-action btn-view">Xem</button><button type="button" class="btn-action btn-delete ml-2">Xóa</button></td>
+                  </tr>
+                  <tr>
+                    <td><div class="flex items-center gap-3"><div class="user-avatar bg-rose-100 text-rose-700">LH</div><span class="font-medium text-slate-800">Lê Hoàng</span></div></td>
+                    <td>lehoang@email.com</td><td><span class="badge badge-blue">Khách hàng</span></td><td>03/10/2026</td><td><span class="badge badge-slate">Chưa xác minh</span></td>
+                    <td class="text-right"><button type="button" class="btn-action btn-view">Xem</button><button type="button" class="btn-action btn-delete ml-2">Xóa</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-4 py-3 text-xs text-slate-500">
+              <span>Hiển thị 3 trên 856 tài khoản</span>
+              <div class="flex gap-1"><button class="pagination-btn" type="button">Trước</button><button class="pagination-btn pagination-active" type="button">1</button><button class="pagination-btn" type="button">2</button><button class="pagination-btn" type="button">3</button><button class="pagination-btn" type="button">Sau</button></div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="border-t border-slate-200 pt-5 text-center text-xs text-slate-400">
+          © 2026 CoolShop Admin Dashboard · Giao diện minh họa
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

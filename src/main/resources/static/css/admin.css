@@ -1,0 +1,51 @@
+/* Các class bổ sung cho giao diện CoolShop Admin; Tailwind xử lý phần lớn layout. */
+.nav-item {
+  display: flex; align-items: center; gap: .8rem; white-space: nowrap;
+  border-radius: .75rem; padding: .7rem .85rem; font-size: .875rem;
+  transition: background .15s ease, color .15s ease;
+}
+.nav-item:hover { background: rgba(255,255,255,.08); color: white; }
+.nav-item-active { background: #4338ca; color: white; }
+.nav-icon { display: inline-flex; width: 1.25rem; justify-content: center; font-size: 1.1rem; }
+.stat-card {
+  border: 1px solid #e2e8f0; border-radius: 1rem; background: white;
+  padding: 1.25rem; box-shadow: 0 8px 30px rgba(15,23,42,.04);
+}
+.stat-label { color: #64748b; font-size: .8rem; font-weight: 500; }
+.stat-icon { display: flex; height: 2.4rem; width: 2.4rem; align-items: center; justify-content: center; border-radius: .8rem; font-weight: 700; }
+.stat-value { margin-top: 1rem; color: #0f172a; font-size: 1.8rem; font-weight: 750; letter-spacing: -.04em; }
+.stat-note { margin-top: .2rem; color: #94a3b8; font-size: .75rem; }
+.section-eyebrow { color: #6366f1; font-size: .68rem; font-weight: 700; letter-spacing: .12em; }
+.section-title { margin-top: .25rem; color: #0f172a; font-size: 1.5rem; font-weight: 750; letter-spacing: -.03em; }
+.section-description { margin-top: .3rem; color: #64748b; font-size: .875rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border-radius: .75rem; background: #4f46e5; padding: .7rem 1rem;
+  color: white; font-size: .85rem; font-weight: 600; box-shadow: 0 4px 12px rgba(79,70,229,.18);
+}
+.btn-primary:hover { background: #4338ca; }
+.form-control { min-height: 2.5rem; border: 1px solid #e2e8f0; border-radius: .65rem; background: white; padding: .55rem .8rem; color: #334155; font-size: .8rem; outline: none; }
+.form-control:focus { border-color: #818cf8; box-shadow: 0 0 0 3px rgba(99,102,241,.12); }
+.data-table { width: 100%; min-width: 850px; border-collapse: collapse; text-align: left; font-size: .8rem; }
+.data-table thead { background: #f8fafc; color: #64748b; font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; }
+.data-table th { padding: .85rem 1rem; font-weight: 650; white-space: nowrap; }
+.data-table td { border-top: 1px solid #f1f5f9; padding: .9rem 1rem; color: #64748b; white-space: nowrap; }
+.data-table tbody tr:hover { background: #fafbff; }
+.product-thumb { display: flex; height: 2.5rem; width: 2.5rem; align-items: center; justify-content: center; border-radius: .7rem; background: #f1f5f9; font-size: 1.2rem; }
+.user-avatar { display: flex; height: 2.25rem; width: 2.25rem; align-items: center; justify-content: center; border-radius: 9999px; font-size: .7rem; font-weight: 700; }
+.badge { display: inline-flex; align-items: center; border-radius: 9999px; padding: .3rem .6rem; font-size: .68rem; font-weight: 650; }
+.badge-green { background: #ecfdf5; color: #047857; }
+.badge-amber { background: #fffbeb; color: #b45309; }
+.badge-red { background: #fef2f2; color: #b91c1c; }
+.badge-purple { background: #f3e8ff; color: #7e22ce; }
+.badge-blue { background: #eff6ff; color: #1d4ed8; }
+.badge-slate { background: #f1f5f9; color: #475569; }
+.btn-action { border-radius: .5rem; padding: .38rem .58rem; font-size: .7rem; font-weight: 600; }
+.btn-view { background: #f1f5f9; color: #475569; }
+.btn-view:hover { background: #e2e8f0; }
+.btn-edit { background: #eef2ff; color: #4f46e5; }
+.btn-edit:hover { background: #e0e7ff; }
+.btn-delete { background: #fef2f2; color: #dc2626; }
+.btn-delete:hover { background: #fee2e2; }
+.pagination-btn { border: 1px solid #e2e8f0; border-radius: .45rem; padding: .35rem .6rem; color: #64748b; background: white; }
+.pagination-active { border-color: #4f46e5; background: #4f46e5; color: white; }
